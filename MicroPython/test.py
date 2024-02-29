@@ -8,3 +8,7 @@ devices = i2c.scan()
 if devices:
     for d in devices:
         print(hex(d))
+#save addresses
+ENS210 = 0x43 #temp
+ENS161 = 0x52 #gas
+        
