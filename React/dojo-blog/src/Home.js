@@ -1,35 +1,15 @@
 import {useState, useEffect} from 'react'
 import BlogList from './BlogList'
+import useFetch from './useFetch';
 const Home = () => {
-    const [blogs, setBlogs] = useState(null)
-    const [isPending, setPending] = useState(true)
-    const [error, setError] = useState(null)
+    const {data:blogs, isPending, error} = useFetch("http://localhost:8000/blogs")
     // const [name, setName] = useState('mario')
 
     // const handleDelete = (id) =>{
     //     const newBlogs = blogs.filter(blog => blog.id !== id)
     //     setBlogs(newBlogs)
     // }
-    useEffect(()=> { // Runs every render usually for fetching data or validation
-        fetch('http://localhost:8000/blogs')
-        .then(res => {
-            if(!res.ok){
-                throw Error("could not fetch for that resource")
-            }
-            return res.json()
-        })
-        .then((data)=>{
-            console.log(data)
-            setBlogs(data)
-            setPending(false)
-            setError(null)
-        })
-        .catch(err=>{
-            setPending(false)
-            setError(err.message)
-        })
-        console.log("use effect ran")
-    }, [])
+    
     // const [name, setName] = useState('Subhan') 
     // const [age, setAge] = useState(21)
     //let name = 'Mario'
