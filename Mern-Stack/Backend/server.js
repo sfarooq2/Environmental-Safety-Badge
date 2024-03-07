@@ -20,7 +20,7 @@ mongoose.connect(process.env.MONGO_URI)
 .then(()=>{
     // Listen for request
     app.listen(process.env.PORT, () =>{
-        console.log("connected to db listening on port 3000")
+        console.log("connected to db listening on port 4000")
     })
 })
 .catch((error)=>{
