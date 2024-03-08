@@ -11,4 +11,11 @@ if devices:
 #save addresses
 ENS210 = 0x43 #temp
 ENS161 = 0x52 #gas
-        
+
+def Setup():
+    
+
+
+
+
+
