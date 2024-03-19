@@ -6,7 +6,7 @@ require('dotenv').config() // Enables us to use variables in the .env file
 const express = require('express') // npm install express
 const mongoose = require('mongoose') // npm install mongoose
 const sensorRoutes = require('./routes/sensor')
-const userRoutes = require('./routes/user')
+const userRoutes = require('./routes/users')
 //--------------------Express app---------------//
 const app = express() 
 
