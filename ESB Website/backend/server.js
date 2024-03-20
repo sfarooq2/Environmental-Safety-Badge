@@ -7,6 +7,7 @@ const express = require('express') // npm install express
 const mongoose = require('mongoose') // npm install mongoose
 const sensorRoutes = require('./routes/sensor')
 const userRoutes = require('./routes/users')
+const roleRoutes = require('./routes/roles')
 //--------------------Express app---------------//
 const app = express() 
 
@@ -22,7 +23,9 @@ app.use((req,res,next)=>{
 
 //---------------Routes-------------------//
 app.use('/api/sensor', sensorRoutes)
+app.use('/api/role', roleRoutes)
 app.use('/api/user', userRoutes)
+
 
 // connect to db
 mongoose.connect(process.env.MONG_URI) // asynchronous
