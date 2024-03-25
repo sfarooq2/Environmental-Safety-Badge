@@ -12,7 +12,7 @@ const SensorSchema = new Schema({
         required: true
     },
     Time:{
-        type: String,
+        type: Date,
         required: true
     },
     SensorType:{

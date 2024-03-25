@@ -34,7 +34,9 @@ mongoose.connect(process.env.MONG_URI) // asynchronous
 app.listen(process.env.PORT, ()=> {
     // Terminal Command to run backend folder is npm run dev
     console.log('listening on port '+process.env.PORT) 
-})
+    var datetime = new Date('2024-03-22T23:18:21.420Z')
+    console.log(datetime)
+}) 
 })
 .catch((error)=>{
     console.log(error)
