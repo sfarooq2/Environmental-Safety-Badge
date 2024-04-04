@@ -52,7 +52,7 @@ const getData = async (req, res)=>{
 // Insert Fake Data
 const postData = async (req, res) =>{
     const Time = new Date('2024-03-22T20:18:21.420Z')
-    const UserID = 1
+    const UserID = 1 // Username 
     const BadgeNum = 1
     const SensorType = "Rad"
     const Reading = '20'

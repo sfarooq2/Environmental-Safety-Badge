@@ -3,8 +3,8 @@ const mongoose = require('mongoose') // allows us to use mangodb easier
 const Schema = mongoose.Schema
 
 const SensorSchema = new Schema({
-    UserID: {
-        type: Number,
+    UserID: { // Username
+        type: mongoose.Schema.Types.ObjectId,
         required: true
     },
     BadgeNum: {
