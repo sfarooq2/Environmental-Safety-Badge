@@ -1,20 +1,22 @@
 import { useEffect, useState } from "react";
-import SensorDetails from '../components/SensorDetails'
+import DataDetails from '../components/DataDetails'
 import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 const Home = () => {
     const [sensors, setSensor] = useState(null)
+    const [datas, setData] = useState(null)
     const [users, setUser] = useState(null)
     const [roles, setRole] = useState(null)
+    const [badges, setBadge] = useState(null)
 
     useEffect(() => {
         const fetchWorkouts = async () => {
-          const SenResp = await fetch('/api/sensor')
-          const SenJson= await SenResp.json()
-          if (SenResp.ok) {
-            setSensor(SenJson)
+          const DataResp = await fetch('/api/data')
+          const DataJson= await DataResp.json()
+          if (DataResp.ok) {
+            setData(DataJson)
           }
           const UserResp = await fetch('/api/user')
           const UserJson = await UserResp.json()
@@ -26,6 +28,16 @@ const Home = () => {
           if (RoleResp.ok) {
             setRole(RoleJson)
           }
+          const BadgeResp = await fetch('/api/badge')
+          const BadgeJson = await BadgeResp.json()
+          if (BadgeResp.ok) {
+            setBadge(BadgeJson)
+          }
+          const SenResp = await fetch('/api/sensor')
+          const SenJson= await SenResp.json()
+          if (SenResp.ok) {
+            setSensor(SenJson)
+          }
         }
     
         fetchWorkouts()
@@ -34,18 +46,35 @@ const Home = () => {
     return ( 
         <div className="home">
             <div className="workouts">
-                {sensors && sensors.map((sensor) => (
-                    <SensorDetails key={sensor._id} sensor={sensor} />
+              <button>Logout</button>
+                <button>Admin</button>
+                {datas && datas.map((data) => (
+                    <DataDetails key={data._id} data={data} />
                 ))}
+                
                 <select>
-                  <option value="Radiation">Radiation</option>
-                  <option value="Sound">Sound</option>
-                  <option value="Temperature">Temperature</option>
-                  <option value="Gas">Gas</option>
+                  <option value="None" key="">Please Select a Sensor</option>
+                {sensors && sensors.map((sensor) =>(
+                  <option value={sensor.name} key={sensor.name}>{sensor.name}</option>
+                  ))}
+                </select>
+                
+                <select>
+                <option value="None" key="">Please Select a User</option>
+                {users && users.map((user) =>(
+                  <option value={user.name} key={user.name}>{user.name}</option>
+                  ))}
+                </select>
+                <select>
+                <option value="None" key="">Please Select a Badge</option>
+                {badges && badges.map((badge) =>(
+                  <option value={badge.name} key={badge.name}>{badge.name}</option>
+                  ))}
                 </select>
                 <LocalizationProvider dateAdapter={AdapterDayjs}>
                 <DemoContainer components={['DateTimePicker']}>
                   <DateTimePicker label="Basic date time picker" />
+                  <DateTimePicker label="Basic date time picker 2" />
                 </DemoContainer>
               </LocalizationProvider>
             </div>

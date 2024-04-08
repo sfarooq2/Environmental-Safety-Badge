@@ -5,9 +5,11 @@ require('dotenv').config() // Enables us to use variables in the .env file
 //------------Modules---------------//
 const express = require('express') // npm install express
 const mongoose = require('mongoose') // npm install mongoose
-const sensorRoutes = require('./routes/sensor')
+const dataRoutes = require('./routes/data')
 const userRoutes = require('./routes/users')
 const roleRoutes = require('./routes/roles')
+const sensorRoutes = require('./routes/sensor')
+const badgeRoutes = require('./routes/badge')
 //--------------------Express app---------------//
 const app = express() 
 
@@ -25,8 +27,8 @@ app.use((req,res,next)=>{
 app.use('/api/sensor', sensorRoutes)
 app.use('/api/role', roleRoutes)
 app.use('/api/user', userRoutes)
-
-
+app.use('/api/data', dataRoutes)
+app.use('/api/badge', badgeRoutes)
 // connect to db
 mongoose.connect(process.env.MONG_URI) // asynchronous
 .then(()=>{
