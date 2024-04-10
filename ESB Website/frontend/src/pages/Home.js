@@ -4,13 +4,21 @@ import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
+//import { usePageContext } from "../hooks/usePageContext";
+import { Link } from "react-router-dom";
+
+
+
 const Home = () => {
     const [sensors, setSensor] = useState(null)
     const [datas, setData] = useState(null)
     const [users, setUser] = useState(null)
     const [roles, setRole] = useState(null)
     const [badges, setBadge] = useState(null)
-
+    //const {page} = usePageContext
+    const handleSubmit = async () => {
+        //page({})
+    }
     useEffect(() => {
         const fetchWorkouts = async () => {
           const DataResp = await fetch('/api/data')
@@ -42,15 +50,16 @@ const Home = () => {
     
         fetchWorkouts()
       }, [])
-
+    
     return ( 
         <div className="home">
             <div className="workouts">
-              <button>Logout</button>
+              <Link to='/admin'>
                 <button>Admin</button>
-                {datas && datas.map((data) => (
-                    <DataDetails key={data._id} data={data} />
-                ))}
+              </Link>
+              <Link to='/Login'>
+              <button>Logout</button>
+              </Link>
                 
                 <select>
                   <option value="None" key="">Please Select a Sensor</option>
