@@ -6,7 +6,7 @@ import network
 import time
 import ubinascii
 
-from micropython import const
+#from micropython import const
 #import constants
 #const = const.Constants()
 
@@ -27,12 +27,14 @@ def connect_to_wifi(ssid, psk):
 
 
 try:
-    connect_to_wifi("public", "")
+    #connect_to_wifi("CNT-IoT", "")
+    connect_to_wifi("TELUS1609","tr7u968nkw")
     # Need to substitute from DATA API
     url = "https://us-west-2.aws.data.mongodb-api.com/app/data-rirrd/endpoint/data/v1/action/insertOne"
-    headers = { "api-key": "FvM9KaxfXS3YPAiOdxt77GoVAaZouw5JCAW9XJOxNBfE1WN40Hied43ZOIFCIN3x" }
+    headers = { "api-key": "exPodNcxunwwkU8JHcdc5rJxAXqqjF2cNvf3kXZ58gS81J5aOlWvdvy9NxXm4jGV" }
+    
 
-    documentToAdd = {"device": "MyPico", "readings": [77, 80, 40, 60, 70, 80, 10]}
+    documentToAdd = {"device": "MyPico", "readings": [99, 80, 40, 60, 70, 80, 10]}
 
     insertPayload = {
         "dataSource": "Capstone-Cluster",
@@ -40,6 +42,15 @@ try:
         "collection": "books",
         "document": documentToAdd,
     }
+    
+#     documentToTake = {}
+#     getThresholdPayload = {
+#         "dataSource": "Capstone-Cluster",
+#         "database": "Test",
+#         "collection": "books",
+#         "document": documentToTake,
+#     }
+    
 
     print("sending...")
 
@@ -54,6 +65,16 @@ try:
 
     # Always close response objects so we don't leak memory
     response.close()
+    r = requests.get("http://date.jsontest.com")
+    print(r.json())
+#     getResponse = requests.get(url, headers, json=getThresholdPayload)
+#     print("Response: (" + str(getResponse.status_code) + "), msg = " + str(getResponse.text))
+# 
+#     if getResponse.status_code == 201:
+#         print("Added Successfully")
+#     else:
+#         print("Error")
+#     getResponse.close()
 
 except Exception as e:
     print(e)
