@@ -1,13 +1,28 @@
-const Data = require('../models/sensormod')
+const Sensor = require('../models/sensormod')
 const mongoose = require('mongoose')
 
-// get a object
-const getData = async (req, res) =>{
-    const sensor = req.params.sensor
-    const time = req.params.time
-    console.log(sensor)
-    const data = await Data.find({sen})
+// Get all sensors
+const getSensors = async (req, res) =>{
+    const sensor = await Sensor.find({}).sort({createdAt: -1})
     res.status(200).json(sensor)
 }
 
-module.exports = getData
+// Post a Sensor
+const postSensor = async (req, res) =>{
+    const {name} = req.body
+
+
+    try{
+        const sensor = await Sensor.create({name})
+        res.status(200).json(sensor)
+    }
+    catch (error){
+        res.status(400).json({error: error.message})
+    }
+    
+}
+
+module.exports = {
+    getSensors,
+    postSensor
+}
