@@ -27,11 +27,26 @@ const getUser = async (req, res) => {
 
 // create a new user
 const createUser = async (req, res) => {
-    const {name, rolename} = req.body
+    const {name, password, rolename} = req.body
+
+    let emptyFields = []
+
+    if(!name) {
+      emptyFields.push('name')
+    }
+    if(!password) {
+      emptyFields.push('password')
+    }
+    if(!rolename){
+      emptyFields.push('rolename')
+    }
+    if(emptyFields.length > 0) {
+      return res.status(400).json({ error: 'Please fill in all the fields', emptyFields })
+    }
 
     // add to the database
     try {
-      const user = await User.create({ name, rolename })
+      const user = await User.create({ name, password, rolename })
       res.status(200).json(user)
     } catch (error) {
       res.status(400).json({ error: error.message })

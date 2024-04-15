@@ -6,8 +6,27 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 //import { usePageContext } from "../hooks/usePageContext";
 import { Link } from "react-router-dom";
+import {Line} from "react-chartjs-2"
+import {
+  Chart as ChartJS, 
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Title,
+  Tooltip,
+  Legend
+} from "chart.js"
 
-
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Title,
+  Tooltip,
+  Legend
+)
 
 const Home = () => {
     const [sensors, setSensor] = useState(null)
@@ -50,7 +69,27 @@ const Home = () => {
     
         fetchWorkouts()
       }, [])
-    
+    const options = {}
+    const data = {}
+    const lineChartData = {
+      labels: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+        "hun"
+      ],
+      datasets:[
+        {
+          label: "Steps",
+          data: [3000,4000,5000,6000,7000,8000,9000, 4000],
+          borderColor: "blue"
+        }
+      ]
+    }
     return ( 
         <div className="home">
             <div className="workouts">
@@ -82,10 +121,11 @@ const Home = () => {
                 </select>
                 <LocalizationProvider dateAdapter={AdapterDayjs}>
                 <DemoContainer components={['DateTimePicker']}>
-                  <DateTimePicker label="Basic date time picker" />
-                  <DateTimePicker label="Basic date time picker 2" />
+                  <DateTimePicker label="Basic date time picker" views={['year', 'month', 'day']} />
+                  <DateTimePicker label="Basic date time picker 2" views={['year', 'month', 'day']} />
                 </DemoContainer>
               </LocalizationProvider>
+              <Line options={options} data={lineChartData} />
             </div>
         </div>
      );

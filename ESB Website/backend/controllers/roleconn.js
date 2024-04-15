@@ -29,6 +29,18 @@ const getRole = async (req, res) =>{
 const createRole = async (req, res) =>{
     const {name, power} = req.body
 
+    let emptyFields = []
+
+    if(!name) {
+      emptyFields.push('name')
+    }
+    if(!power) {
+      emptyFields.push('power')
+    }
+    if(emptyFields.length > 0) {
+      return res.status(400).json({ error: 'Please fill in all the fields', emptyFields })
+    }
+
     // add to the database
     try {
       const role = await Role.create({ name, power })

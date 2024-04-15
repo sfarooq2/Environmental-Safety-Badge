@@ -4,8 +4,87 @@ import { Link } from "react-router-dom";
 
 
 const Admin = () => {
+    const [badge, setBadge] = useState('')
+    const [sensor, setSensor] = useState('')
+    const [name, setName] = useState('')
+    const [error, setError] = useState(null)
+    const [success, setSuccess] = useState(null)
+    
+
+    useEffect(() => {
+        const fetchBadge = async () => {
+            const BadgeResp = await fetch('/api/badge')
+            const BadgeJson = await BadgeResp.json()
+            if (BadgeResp.ok) {
+                setBadge(BadgeJson)
+            }
+            const LenResp = await fetch('/api/badge/len')
+            const LenJson = await LenResp.json()
+            if(LenResp.ok){
+                setName(LenJson+1)
+            }
+        }
+        
+        fetchBadge()
+    }, [])
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+        const newbadge = {name}
+        console.log(newbadge)
+        const response = await fetch('/api/badge', {
+            method: "POST",
+            body: JSON.stringify(newbadge),
+            headers:{
+                "Content-Type": 'application/json'
+            }
+        })
+        const json = await response.json()
+
+        if(!response.ok){
+            setError(json.error)
+            setSuccess(null)
+            console.log("bad")
+        }
+        if(response.ok){
+            setError(null)
+            setSuccess("New Badge Added")
+            console.log('new Badge added', json)
+            setTimeout(()=>{
+                setSuccess(null)
+            }, 3000)
+        }
+        setName(name+1)
+    }
+    const handleSensor = async (e) => {
+        e.preventDefault()
+
+        const newsen = {sensor}
+        console.log(newsen)
+        const response = await fetch('/api/sensor', {
+            method: "POST",
+            body: JSON.stringify(newsen),
+            headers:{
+                "Content-Type": "application/json"
+            }
+        })
+        const json = await response.json()
+        if(!response.ok){
+            setError(json.error)
+            setSuccess(null)
+            console.log("bad")
+        }
+        if(response.ok){
+            setError(null)
+            setSuccess("New Sensor Added")
+            console.log('new Sensor added', json)
+            setTimeout(()=>{
+                setSuccess(null)
+            }, 3000)
+        }
+    }
     return (
         <div>
+            
             <header>
                 <h1>Hello Admin</h1>
             </header>
@@ -21,13 +100,28 @@ const Admin = () => {
             </Link>
             <div>
                 <p>Badge Settings</p>
-                <input readOnly min='5' type="number" />
-                <button>Add Badge</button>
+                <label for="badgeNum">Badge Number</label>
+                <input 
+                readOnly 
+                name="badgeNum"
+                min={name} 
+                value={name}
+                
+                />
+                <button onClick={handleSubmit}>Add Badge</button>
             </div>
             <div>
                 <p>Sensor Settings</p>
-                <input type="text" />
-                <button>Add Sensor</button>
+                <label for="senName">Sensor Name</label>
+                <input 
+                value={sensor}
+                name="senName"
+                onChange={(e) => setSensor(e.target.value)} 
+                type="text" 
+                />
+                <button onClick={handleSensor}>Add Sensor</button>
+                {error && <div className="error">{error}</div>}
+                {success && <div className="success">{success}</div>}
             </div>
         </div>
     )

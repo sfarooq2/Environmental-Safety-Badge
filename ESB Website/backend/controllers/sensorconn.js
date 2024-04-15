@@ -9,7 +9,7 @@ const getSensors = async (req, res) =>{
 
 // Post a Sensor
 const postSensor = async (req, res) =>{
-    const {name} = req.body
+    const name = req.body.sensor
 
 
     try{

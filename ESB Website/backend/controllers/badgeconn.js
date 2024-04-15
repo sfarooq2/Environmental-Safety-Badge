@@ -9,6 +9,11 @@ const getBadge = async (req,res) =>{
     res.status(200).json(data)
 }
 
+const getRecentBadge = async (req, res) =>{
+    const data = await Badge.find()
+    res.status(200).json(data.length)
+}
+
 // Post new badge
 const postBadge = async (req, res) =>{
     const {name} = req.body
@@ -24,5 +29,6 @@ const postBadge = async (req, res) =>{
 
 module.exports = {
     getBadge,
-    postBadge
+    postBadge,
+    getRecentBadge
 }
