@@ -36,7 +36,48 @@ const User = () => {
         setcurId(newup._id)
     }
     const Update = async () => {
-        
+        const name = curName
+        const rolename = curRole
+        const id = curId
+        if(name.trim() === '' || rolename.trim() === ''){
+            setError("Values must be filled in")
+        }
+        else{
+            setError(null)
+            const upuser = {name, rolename}
+
+
+            const response = await fetch('api/user/'+id, {
+                method: 'PATCH',
+                body: JSON.stringify(upuser),
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            })
+
+            const json = await response.json()
+
+            if(!response.ok){
+                setError(json.error)
+                setEmptyFields(json.emptyFields)
+
+                console.log("bad")
+            }
+            if(response.ok){
+                setError(null)
+                setEmptyFields([])
+                setcurName('')
+                setcurRole('')
+                setcurId('')
+                setUpdate(true)
+                const UserResp = await fetch('/api/user')
+                const UserJson = await UserResp.json()
+                if(UserResp.ok){
+                    setUser(UserJson)
+            }
+            }
+
+        }
     }
     const handleDel = async (id) => {
         console.log(id)
@@ -135,6 +176,7 @@ const User = () => {
                 type="text" />
                 {/* <p>Select Role</p> */}
                 <select 
+                className="input"
                 value={newrolename} 
                 onChange={(e) => setnewRolename(e.target.value)}
                 >
@@ -170,11 +212,17 @@ const User = () => {
                             onChange={(e) => setcurName(e.target.value)}
                             type="text" 
                             /></td>
-                            <td><input 
-                            value={curRole}
-                            onChange={(e) => setcurPass(e.target.value)}
-                            type="text" 
-                            /></td>
+                            <td>
+                             <select 
+                             className="input"
+                             value={curRole}
+                             onChange={(e) => setcurRole(e.target.value)}
+                             >
+                                {roles && roles.map((role)=>(
+                                    <option value={role.name} key={role.name}>{role.name}</option>
+                                ))}
+                             </select>
+                            </td>
                             <td><button onClick={()=> Update()}>Update</button></td>
                             <td><button onClick={()=>{
                                 setUpdate(true)

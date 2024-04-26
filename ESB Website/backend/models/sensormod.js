@@ -6,6 +6,13 @@ const SensorSchema = new Schema({
     name:{
         type: String,
         required: true
+    },
+    threshold:{
+        type: Number,
+        required: true
+    },
+    thresholdOp:{
+        type: Number
     }
 }, {timestamps:true})
 

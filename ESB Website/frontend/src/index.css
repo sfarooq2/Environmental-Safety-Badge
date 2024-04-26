@@ -8,11 +8,16 @@
 }
 body {
   background: #f1f1f1;
+  /* background: #1d1818; */
+  /* background-color: #2d2a2a; */
   margin: 0;
   font-family: "Poppins";
+  /* color: #e7195a; */
 }
 header {
   background: #fff;
+
+  /* background: #1d1818; */
 }
 header .container {
   max-width: 1400px;
@@ -24,6 +29,7 @@ header .container {
 }
 header a {
   color: #333;
+  /* color: #e2117d; */
   text-decoration: none;
 }
 .pages{
@@ -61,7 +67,7 @@ header a {
   top: 20px;
   right: 20px;
   cursor: pointer;
-  background: #f1f1f1;
+  background: #b86464;
   padding: 6px;
   border-radius: 50%;
   color: #333;
@@ -76,7 +82,8 @@ input {
   margin-top: 10px;
   margin-bottom: 20px;
   width: 100%;
-  border: 1px solid #ddd;
+  border: 1px solid #532e2e;
+  /* color: #1aac83; */
   border-radius: 4px;
   box-sizing: border-box;
 }
@@ -100,3 +107,9 @@ div.error {
 input.error {
   border: 1px solid var(--error);
 }
+.Nav{
+  margin-left: 85%;
+}
+/* button, .input{
+  background-color: #128599;
+} */

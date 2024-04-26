@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import DataDetails from '../components/DataDetails'
+//import ChartComponent from "../components/ChartComponenet";
 import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
@@ -30,13 +31,106 @@ ChartJS.register(
 
 const Home = () => {
     const [sensors, setSensor] = useState(null)
+    const [cursen, setCursen] = useState(null)
     const [datas, setData] = useState(null)
     const [users, setUser] = useState(null)
+    const [curUser, setCurUser] = useState(null)
     const [roles, setRole] = useState(null)
     const [badges, setBadge] = useState(null)
+    const [curbadge, setCurbadge] = useState(null)
+    const [stime, setStime] = useState('')
+    const [etime, setEtime] = useState('')
+    //const [chart, setChart] = useState(null)
+    let chart = ''
+    let senthresh = ''
+    let cursensor = ''
     //const {page} = usePageContext
+    const ChartComponent = () => {
+      const [chartData, setChartData] = useState({
+        labels: [],
+        datasets: [
+          {
+            label: 'ESB Data',
+            data: [],
+            fill: false,
+            borderColor: 'rgb(75, 192, 192)',
+            tension: 0.1,
+          },
+        ],
+      });
+    
+      // Function to update chart data
+      const updateChartData = async () => {
+        const SenIdResp = await fetch('/api/sensor/'+cursen)
+        const SenIdJson= await SenIdResp.json()
+        if (SenIdResp.ok) {
+          senthresh = SenIdJson
+        }
+        console.log(senthresh)
+        cursensor = senthresh.name
+        console.log(cursensor)
+        const ChartResp = await fetch(`/api/data/${curUser}&${cursensor}&${curbadge}&${stime}&${etime}`)
+        const ChartJson = await ChartResp.json()
+        if(ChartResp.ok){
+          chart = ChartJson
+        }
+        console.log(chart)
+        let newData = ''
+        // Generate new data (for demonstration, you can replace this with your own logic)
+        if(senthresh.thresholdOp != null){
+          console.log(senthresh.thresholdOp)
+           newData = chart.map((cur) => cur.Reading<senthresh.threshold && cur.Reading > senthresh.thresholdOp  ? cur.Reading: ''); // || cur.Reading > senthresh.thresholdOp
+        }
+        else{
+          newData = chart.map((cur) => cur.Reading<senthresh.threshold ? cur.Reading: ''); // || cur.Reading > senthresh.thresholdOp
+        }
+        const newLabels = chart.map((cur)=>new Date(cur.Time).toUTCString())
+        // const newLabels = chart.map((cur)=> cur.Reading<senthresh.threshold ? new Date(cur.Time).toUTCString(): '')
+        const overData = chart.map((cur) => cur.Reading>=senthresh.threshold || cur.Reading <= senthresh.thresholdOp ? cur.Reading: '') //  || cur.Reading <= senthresh.thresholdOp
+        const data = chart.map((cur)=> senthresh.threshold)
+        const dataOp = chart.map((cur)=> senthresh.thresholdOp)
+        // Update the state with the new data
+        setChartData({
+         
+          labels: newLabels,
+          datasets: [{ ...chartData.datasets[0], data: newData }, 
+          {...chartData[0],label:"Above Threshold", borderColor:'rgb(189, 38, 58)' ,data:overData},
+           {...chartData[0],label:"Threshold Limit", borderColor:'rgb(58, 189, 58)' ,data:data},
+           {...chartData[0],label:"Threshold Op", borderColor:'rgb(158, 14, 158)' ,data:dataOp}
+          ],
+        });
+      };
+    
+      return (
+        <div>
+          <h2>Device Data</h2>
+          <button onClick={updateChartData}>Update Chart</button>
+          <Line data={chartData} />
+        </div>
+      );
+    };
+    const handleSubmitId = async (id) =>{
+        console.log(id)
+        const SenIdResp = await fetch('/api/sensor/'+id)
+        const SenIdJson= await SenIdResp.json()
+        if (SenIdResp.ok) {
+          senthresh = SenIdJson
+        }
+        console.log(senthresh)
+        cursensor = senthresh.name
+        console.log(cursensor)
+    }
     const handleSubmit = async () => {
         //page({})
+        console.log(stime)
+        console.log(etime)
+        const ChartResp = await fetch(`/api/data/${stime}&${etime}`)
+        const ChartJson = await ChartResp.json()
+        if(ChartResp.ok){
+          chart = ChartJson
+        }
+        console.log(chart)
+        
     }
     useEffect(() => {
         const fetchWorkouts = async () => {
@@ -85,7 +179,7 @@ const Home = () => {
       datasets:[
         {
           label: "Steps",
-          data: [3000,4000,5000,6000,7000,8000,9000, 4000],
+          data: chart,
           borderColor: "blue"
         }
       ]
@@ -93,27 +187,31 @@ const Home = () => {
     return ( 
         <div className="home">
             <div className="workouts">
-              <Link to='/admin'>
-                <button>Admin</button>
-              </Link>
-              <Link to='/Login'>
+              <div className="Nav">
+                <Link to='/admin'>
+                  <button>Admin</button>
+                </Link>
+                <Link to='/Login'>
               <button>Logout</button>
               </Link>
+
+              </div>
+              
                 
-                <select>
+                <select className="input" onChange={(e) => setCursen(e.target.value)}> {/* (e) => setCursen(e.target.value) */}
                   <option value="None" key="">Please Select a Sensor</option>
                 {sensors && sensors.map((sensor) =>(
-                  <option value={sensor.name} key={sensor.name}>{sensor.name}</option>
+                  <option value={sensor._id} key={sensor.name}>{sensor.name}</option>
                   ))}
                 </select>
                 
-                <select>
+                <select className="input" onChange={(e) => setCurUser(e.target.value)}>
                 <option value="None" key="">Please Select a User</option>
                 {users && users.map((user) =>(
-                  <option value={user.name} key={user.name}>{user.name}</option>
+                  <option value={user._id} key={user.name}>{user.name}</option>
                   ))}
                 </select>
-                <select>
+                <select className="input" onChange={(e) => setCurbadge(e.target.value)}>
                 <option value="None" key="">Please Select a Badge</option>
                 {badges && badges.map((badge) =>(
                   <option value={badge.name} key={badge.name}>{badge.name}</option>
@@ -121,11 +219,13 @@ const Home = () => {
                 </select>
                 <LocalizationProvider dateAdapter={AdapterDayjs}>
                 <DemoContainer components={['DateTimePicker']}>
-                  <DateTimePicker label="Basic date time picker" views={['year', 'month', 'day']} />
-                  <DateTimePicker label="Basic date time picker 2" views={['year', 'month', 'day']} />
+                  <DateTimePicker className="input" onChange={(e)=>setStime(e.$d.toISOString())}  label="Basic date time picker" views={['year', 'month', 'day']} />
+                  <DateTimePicker className="input" onChange={(e)=> setEtime(e.$d.toISOString())}  label="Basic date time picker 2" views={['year', 'month', 'day']} />
                 </DemoContainer>
               </LocalizationProvider>
-              <Line options={options} data={lineChartData} />
+              {/* <Line options={options} data={lineChartData} /> */}
+              {/* <button onClick={handleSubmit}>Refresh</button> */}
+              <ChartComponent />
             </div>
         </div>
      );
